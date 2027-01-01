@@ -40,6 +40,24 @@ jobs:
           python -m pip install --disable-pip-version-check --no-input --no-cache-dir 'pip==26.2' 'setuptools==84.1.0'
           mkdir -p "$GITHUB_WORKSPACE/build/pywheels"
           python -m pip wheel --no-deps --no-build-isolation --no-cache-dir --wheel-dir "$GITHUB_WORKSPACE/build/pywheels" 'jsonpath==0.82.2'
+      - name: Collapsible audio float bar
+        run: |
+          python3 - << 'PY'
+          import pathlib
+          p = pathlib.Path('app-mobile/src/main/java/com/github/tvbox/osc/mobile/ext/audio/ui/AudioMiniBar.kt')
+          s = p.read_text()
+          if 'collapsedState' not in s:
+              s = s.replace("import androidx.compose.material.icons.rounded.Close\n", "import androidx.compose.material.icons.rounded.Close\nimport androidx.compose.material.icons.rounded.KeyboardArrowLeft\nimport androidx.compose.material.icons.rounded.KeyboardArrowRight\n")
+              s = s.replace("        val barWidth = minOf(304.dp, maxWidth - 20.dp)\n", "        var collapsedState by remember { mutableStateOf(false) }\n        val barWidth = if (collapsedState) 92.dp else minOf(304.dp, maxWidth - 20.dp)\n")
+              s = s.replace("                    Column(Modifier.weight(1f).padding(horizontal = 11.dp)) {", "                    if (!collapsedState) Column(Modifier.weight(1f).padding(horizontal = 11.dp)) {")
+              old = "                    Box(\n                        Modifier\n                            .size(36.dp)\n                            .clip(CircleShape)\n                            .background(Color.White)"
+              new = "                    IconButton(onClick = { collapsedState = !collapsedState }, modifier = Modifier.size(32.dp)) {\n                        Icon(\n                            if (collapsedState) Icons.Rounded.KeyboardArrowLeft else Icons.Rounded.KeyboardArrowRight,\n                            contentDescription = if (collapsedState) \"展开悬浮条\" else \"收起悬浮条\",\n                            modifier = Modifier.size(20.dp),\n                            tint = Color.White.copy(alpha = 0.85f),\n                        )\n                    }\n                    if (!collapsedState) Box(\n                        Modifier\n                            .size(36.dp)\n                            .clip(CircleShape)\n                            .background(Color.White)"
+              assert old in s
+              s = s.replace(old, new)
+              s = s.replace("                    IconButton(onClick = AudioPlayback::stop, modifier = Modifier.size(36.dp)) {", "                    if (!collapsedState) IconButton(onClick = AudioPlayback::stop, modifier = Modifier.size(36.dp)) {")
+              p.write_text(s)
+          print('patched')
+          PY
       - name: Limit to arm64
         run: |
           sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
