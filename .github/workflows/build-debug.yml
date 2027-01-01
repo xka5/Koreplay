@@ -148,6 +148,10 @@ jobs:
           unzip -o custom6.zip
           cp -r custom6/files/. .
           python3 custom6/apply.py
+      - name: Custom7 node cat source
+        run: |
+          unzip -o custom7.zip
+          python3 custom7/apply.py
       - name: Limit to arm64
         run: |
           sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
