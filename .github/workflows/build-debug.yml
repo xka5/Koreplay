@@ -40,6 +40,10 @@ jobs:
           python -m pip install --disable-pip-version-check --no-input --no-cache-dir 'pip==26.2' 'setuptools==84.1.0'
           mkdir -p "$GITHUB_WORKSPACE/build/pywheels"
           python -m pip wheel --no-deps --no-build-isolation --no-cache-dir --wheel-dir "$GITHUB_WORKSPACE/build/pywheels" 'jsonpath==0.82.2'
+      - name: Limit to arm64
+        run: |
+          sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
+          grep -n abiFilters app-mobile/build.gradle
       - name: Generate local signing material
         run: |
           keytool -genkeypair -keystore release.jks -alias koreplay -keyalg RSA -keysize 2048 -validity 3650 -storepass koreplay-debug -keypass koreplay-debug -dname "CN=Koreplay Debug"
