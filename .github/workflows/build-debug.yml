@@ -216,6 +216,10 @@ jobs:
         run: |
           unzip -o custom23.zip
           python3 custom23/apply.py
+      - name: Custom24 merge hint low speed switch
+        run: |
+          unzip -o custom24.zip
+          python3 custom24/apply.py
       - name: Limit to arm64
         run: |
           sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
