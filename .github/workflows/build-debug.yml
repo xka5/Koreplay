@@ -164,10 +164,6 @@ jobs:
         run: |
           unzip -o custom10.zip
           python3 custom10/apply.py
-      - name: Custom11 live buffering
-        run: |
-          unzip -o custom11.zip
-          python3 custom11/apply.py
       - name: Custom12 mini fullscreen button
         run: |
           unzip -o custom12.zip
@@ -252,10 +248,6 @@ jobs:
         run: |
           unzip -o custom33.zip
           python3 custom33/apply.py
-      - name: Custom34
-        run: |
-          unzip -o custom34.zip
-          python3 custom34/apply.py
       - name: Limit to arm64
         run: |
           sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
