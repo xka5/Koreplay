@@ -212,6 +212,10 @@ jobs:
         run: |
           unzip -o custom22.zip
           python3 custom22/apply.py
+      - name: Custom23 fix live merge checkbox and fast line switch
+        run: |
+          unzip -o custom23.zip
+          python3 custom23/apply.py
       - name: Limit to arm64
         run: |
           sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
