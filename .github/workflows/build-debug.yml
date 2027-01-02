@@ -328,6 +328,10 @@ jobs:
         run: |
           unzip -o custom54.zip
           python3 custom54/apply.py
+      - name: Custom55 fix music playback format
+        run: |
+          unzip -o custom55.zip
+          python3 custom55/apply.py
       - name: Limit to arm64
         run: |
           sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
