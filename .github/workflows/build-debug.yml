@@ -292,6 +292,10 @@ jobs:
         run: |
           unzip -o custom45.zip
           python3 custom45/apply.py
+      - name: Custom46 dialog default bottom
+        run: |
+          unzip -o custom46.zip
+          python3 custom46/apply.py
       - name: Limit to arm64
         run: |
           sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
