@@ -420,6 +420,18 @@ jobs:
         run: |
           unzip -o custom77.zip
           python3 custom77/apply.py
+      - name: Custom78 themes short fixes
+        run: |
+          unzip -o custom78.zip
+          python3 custom78/apply.py
+      - name: Custom79 themes short fixes
+        run: |
+          unzip -o custom79.zip
+          python3 custom79/apply.py
+      - name: Custom80 themes short fixes
+        run: |
+          unzip -o custom80.zip
+          python3 custom80/apply.py
       - name: Limit to arm64
         run: |
           sed -i "s/abiFilters 'armeabi-v7a', 'arm64-v8a'/abiFilters 'arm64-v8a'/" app-mobile/build.gradle
